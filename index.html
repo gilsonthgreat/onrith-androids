@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Renn Cybernetics | Android Registry</title>
 <meta name="description" content="Renn Cybernetics: the full android line of the ONRITH world, by division.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='1' width='2' height='2' fill='%233f78ad'/%3E%3Crect x='2' y='3' width='12' height='10' fill='%235a4333'/%3E%3Crect x='3' y='4' width='10' height='4' fill='%231f150e'/%3E%3Crect x='4' y='5' width='2' height='2' fill='%237fb0e0'/%3E%3Crect x='10' y='5' width='2' height='2' fill='%237fb0e0'/%3E%3Crect x='6' y='10' width='4' height='1' fill='%23e7dcc3'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Renn Cybernetics | Android Registry">
+<meta property="og:description" content="80 android models across 10 divisions. Built for people. Powered by C.Y.N.">
+<meta property="og:image" content="https://gilsonthgreat.github.io/onrith-androids/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--kraft:#6e533e;--kraft2:#4d392b;--dark:#3b2a1e;--cream:#e7dcc3;--cream2:#f0e8d6;--ink:#2e2118;--link:#3f78ad;--soft:#b9a98c;--ease:cubic-bezier(.22,.61,.36,1);
 --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .16  0 0 0 0 .10  0 0 0 0 .06  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
@@ -120,7 +126,7 @@ input:focus,select:focus{background:#fff8e6}
 .empty{text-align:center;padding:24px 0;color:#7a6a52}
 .foot{margin-top:18px;border:3px solid var(--dark);background:var(--grain),var(--cream);padding:10px 16px;text-align:center;font-size:13px}
 /* modal */
-dialog{background:var(--grain),var(--cream);color:var(--ink);border:3px solid var(--dark);outline:2px dotted rgba(59,42,30,.55);outline-offset:-9px;padding:0;width:min(520px,calc(100% - 32px));opacity:0;transform:translateY(16px) rotateX(10deg) scale(.96);transition:opacity .3s var(--ease),transform .4s var(--ease),overlay .3s allow-discrete,display .3s allow-discrete;box-shadow:0 8px 0 rgba(0,0,0,.3),0 24px 40px rgba(0,0,0,.5)}
+dialog{max-height:calc(100dvh - 32px);overflow:auto;background:var(--grain),var(--cream);color:var(--ink);border:3px solid var(--dark);outline:2px dotted rgba(59,42,30,.55);outline-offset:-9px;padding:0;width:min(520px,calc(100% - 32px));opacity:0;transform:translateY(16px) rotateX(10deg) scale(.96);transition:opacity .3s var(--ease),transform .4s var(--ease),overlay .3s allow-discrete,display .3s allow-discrete;box-shadow:0 8px 0 rgba(0,0,0,.3),0 24px 40px rgba(0,0,0,.5)}
 dialog[open]{opacity:1;transform:none}
 @starting-style{dialog[open]{opacity:0;transform:translateY(16px) rotateX(10deg) scale(.96)}}
 dialog::backdrop{background:rgba(20,12,8,.75);opacity:0;transition:opacity .35s var(--ease)}
@@ -132,10 +138,19 @@ dialog[open]::backdrop{opacity:1}
 .sheet .spr{width:52px;height:65px}
 .sheet h2{margin:4px 0 6px;font-size:26px}
 .sheet p{margin:14px 0 18px;color:#5f503d}
-dl{display:grid;grid-template-columns:110px 1fr;margin:0;border-top:2px dotted var(--dark)}
+dl{display:grid;grid-template-columns:140px 1fr;margin:0;border-top:2px dotted var(--dark)}
 dt,dd{margin:0;padding:8px 0;border-bottom:1px dotted rgba(59,42,30,.4);font-size:14px;opacity:0;animation:rise .5s var(--ease) forwards}
 dt{color:#7a6a52}
-dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){animation-delay:.22s}dl>:nth-child(n+5){animation-delay:.29s}
+dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){animation-delay:.22s}dl>:nth-child(n+5){animation-delay:.29s}dl>:nth-child(n+7){animation-delay:.36s}dl>:nth-child(n+9){animation-delay:.43s}dl>:nth-child(n+11){animation-delay:.5s}dl>:nth-child(n+13){animation-delay:.57s}
+.sim{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sim>span{color:#7a6a52;font-size:13px;width:100%}
+.chip{font:inherit;font-size:12px;color:var(--link);background:linear-gradient(#f9f3e3,var(--cream));border:2px solid var(--dark);padding:2px 10px;cursor:pointer;box-shadow:0 2px 0 var(--dark);transition:transform .15s,box-shadow .15s}
+.chip:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--dark)}
+.chip:active{transform:translateY(2px);box-shadow:none}
+.sndb{font:inherit;font-size:12px;color:#c9b78f;background:none;border:1px solid #6a5035;padding:1px 10px;cursor:pointer;transition:background .2s,color .2s}
+.sndb:hover{background:#6a5035;color:var(--cream2)}
+.co{animation:pl 2s steps(1) infinite}.an{animation:pl 3s steps(1) infinite .6s}
+@keyframes pl{50%{opacity:.3}}
 /* intro */
 #intro{position:fixed;inset:0;z-index:50;background:#140e0a;transition:background 1.2s var(--ease)}
 #intro.out{background:transparent;pointer-events:none}
@@ -179,7 +194,7 @@ dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){anim
 </nav>
 
 <div>
-<div class="head lift"><h1 id="title" data-co data-t></h1><div class="sub"><span id="tag2"></span><span id="date"></span></div></div>
+<div class="head lift"><h1 id="title" data-co data-t></h1><div class="sub"><span id="tag2"></span><button class="sndb" id="snd" type="button"></button><span id="date"></span></div></div>
 <div class="row2">
 <div class="paper lift tilt">
 <p><b class="k">Welcome</b> to <b data-co></b>. Our whole android line is catalogued below by division, <b id="total">0</b> models across <b id="ncat">0</b> divisions.</p>
@@ -197,6 +212,7 @@ dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){anim
 <div class="tools">
 <input id="q" type="search" placeholder="Search by name, code or role" aria-label="Search models">
 <select id="st" aria-label="Filter by status"><option value="">All statuses</option><option value="active">Active</option><option value="prototype">Prototype</option></select>
+<button class="btn" id="rnd" type="button">Random unit</button>
 </div>
 <div id="dir"></div>
 <p class="empty" id="none" hidden>No models match.</p>
@@ -207,7 +223,7 @@ dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){anim
 <dialog id="dlg"><div class="sheet"></div></dialog>
 <script>
 const COMPANY="RENN CYBERNETICS",TAGLINE="Built for people. Powered by C.Y.N.";
-// Edit the roster here. Each model: [code, name, description, status]. Status: "active" or "prototype".
+// Edit the roster here. Each model: [code, name, description, status, optional spec overrides]. Status: "active" or "prototype". Spec overrides look like {tag:"Medic",h:"1.80 m",kw:"2.4 kW",yr:2021,nodes:2}.
 const DIRECTORY=[
 ["Civilian & Domestic",[
 ["HW-42","Hestia","Keeps the home running smoothly, handles everyday repairs, and takes care of routine upkeep without getting in the way."],
@@ -307,7 +323,7 @@ const PIX=[
 ["....##....","...####...","..######..",".########.","##########",".########.",".###..###.",".###..###.",".###..###.",".###..###."],
 ["...#..#...",".#.####.#.","..######..","#.##..##.#",".###..###.",".###..###.","#.##..##.#","..######..",".#.####.#.","...#..#..."],
 ["...####...","...####...","...####...","##########","##########","##########","##########","...####...","...####...","...####..."],
-["##########","##########","##########","##########",".########.",".########.","..######..","...####...","....##....","....##...."],
+["##########","#........#","#.######.#","#.######.#","#.######.#",".#.####.#.",".#.####.#.","..#.##.#..","...####...","....##...."],
 ["...####...",".##....##.",".#..##..#.","#..####..#","#..####..#","#..####..#",".#..##..#.",".##....##.","...####...",".........."],
 ["..........","....#.....","....##....","....###...","##########","##########","....###...","....##....","....#.....",".........."],
 ["......####","....######","...#######","..########",".#########",".########.","#.#######.","#..#####..","#...###...","#........."],
@@ -320,15 +336,34 @@ const ico=i=>`<span class="ico">${pixSvg(PIX[i])}</span>`;
 document.querySelectorAll("[data-p]").forEach(e=>e.innerHTML=pixSvg(EXTRA[e.dataset.p]||PIX[9]));
 // pixel android portrait, hue per division, eye colour per unit
 const HUES=[32,18,160,210,265,195,100,42,285,335];
+// per-division accessories, drawn over the base sprite (16x20 grid)
+const RC=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const ACC=[
+ ()=>RC(4,11,8,1,"#c0594a")+RC(5,12,2,1,"#c0594a")+RC(4,14,1,1,"#e88"),
+ ()=>RC(4,1,8,1,"#e0b030")+RC(3,2,10,2,"#e0b030")+RC(2,3,12,1,"#b88a1c")+RC(7,1,2,1,"#fff2b0"),
+ ()=>RC(4,3,8,1,"#f4f4ee")+RC(4,14,3,1,"#d8453f")+RC(5,13,1,3,"#d8453f")+RC(10,14,2,1,"#f4f4ee"),
+ ()=>RC(3,3,10,1,"#27406b")+RC(11,14,2,2,"#e0b030")+RC(11,13,2,1,"#27406b")+RC(2,13,1,5,"#27406b"),
+ ()=>RC(4,3,8,1,"#3a8f8f")+RC(5,3,2,1,"#b8f0f0")+RC(9,3,2,1,"#b8f0f0")+RC(5,12,1,6,"#f4f4ee")+RC(10,12,1,6,"#f4f4ee"),
+ ()=>RC(4,2,8,1,"#2f5da0")+RC(3,3,10,1,"#2f5da0")+RC(10,4,5,1,"#244a82")+RC(7,2,2,1,"#e0b030"),
+ ()=>RC(4,1,8,2,"#d8b46a")+RC(1,3,14,1,"#d8b46a")+RC(4,2,8,1,"#8a5a2a")+RC(2,4,12,1,"#b8924a"),
+ ()=>RC(4,11,8,1,"#f4f4ee")+RC(6,12,1,1,"#a02830")+RC(9,12,1,1,"#a02830")+RC(7,12,2,1,"#701820"),
+ ()=>RC(4,3,8,1,"#d87a2a")+RC(7,2,2,1,"#f4e08a")+RC(4,12,1,6,"#7a5230")+RC(11,12,1,6,"#7a5230"),
+ e=>RC(5,0,1,3,e)+RC(10,0,1,3,e)+RC(6,12,4,1,e)+RC(4,18,8,1,e)
+];
+// spec sheet numbers: generated from the code, override per model with a 5th array item like {tag:"Medic",h:"1.80 m",kw:"2.4 kW",yr:2021,nodes:2}
+const DIV_STATS=[["Domestic",1.7,1.2],["Industrial",2.1,6.5],["Medical",1.75,2.2],["Security",1.95,4.2],["Research",1.75,2.8],["Logistics",1.9,4.8],["Agricultural",1.85,3.6],["Service",1.72,1.6],["Field ops",1.9,5.4],["Prototype",1.8,3]];
+function specs(m){let h=0;for(const c of m.code)h=(h*33+c.charCodeAt(0))>>>0;const[tag,hb,kb]=DIV_STATS[m.ci];
+  return Object.assign({tag,h:(hb+((h%21)-10)/100).toFixed(2)+" m",kw:(kb*(.85+((h>>5)%31)/100)).toFixed(1)+" kW",yr:m.s==="prototype"?2026:2019+(h>>9)%8,nodes:1+((h>>3)%4)},m.x||{})}
 function sprite(ci,code){
   let sd=0;for(const c of code)sd=(sd*31+c.charCodeAt(0))%360;
   const h=HUES[ci],B=`hsl(${h} 14% 64%)`,L=`hsl(${h} 18% 78%)`,D=`hsl(${h} 18% 42%)`,V="#2a1f18",E=`hsl(${sd} 85% 62%)`;
   const R=(x,y,w,hh,c,k="")=>`<rect ${k?`class="${k}" `:""}x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}"/>`;
   return`<svg class="spr" viewBox="0 0 16 20" shape-rendering="crispEdges" aria-hidden="true">`+
-  R(7,1,2,2,D)+R(7,0,2,1,E)+R(4,3,8,8,B)+R(3,4,10,6,B)+R(4,3,8,1,L)+R(3,4,1,6,L)+R(12,4,1,6,D)+R(4,10,8,1,D)+
+  R(7,1,2,2,D)+R(7,0,2,1,E,"an")+R(4,3,8,8,B)+R(3,4,10,6,B)+R(4,3,8,1,L)+R(3,4,1,6,L)+R(12,4,1,6,D)+R(4,10,8,1,D)+
   R(4,5,8,3,V)+R(5,5,2,2,E,"eo")+R(9,5,2,2,E,"eo")+R(5,6,2,1,E,"ec")+R(9,6,2,1,E,"ec")+R(6,9,4,1,D)+R(7,11,2,1,D)+
-  R(3,12,10,7,B)+R(2,13,12,5,B)+R(3,12,10,1,L)+R(2,13,1,5,L)+R(13,13,1,5,D)+R(3,18,10,1,D)+R(6,14,4,3,V)+R(7,15,2,1,E)+`</svg>`}
-const all=DIRECTORY.flatMap(([c,m],ci)=>m.map(([code,name,desc,s="active"])=>({cat:c,ci,code,name,desc,s})));
+  R(3,12,10,7,B)+R(2,13,12,5,B)+R(3,12,10,1,L)+R(2,13,1,5,L)+R(13,13,1,5,D)+R(3,18,10,1,D)+R(6,14,4,3,V)+R(7,15,2,1,E,"co")+(ACC[ci]?ACC[ci](E):"")+`</svg>`}
+const all=DIRECTORY.flatMap(([c,m],ci)=>m.map(([code,name,desc,s="active",x])=>({cat:c,ci,code,name,desc,s,x})));
+const sim=m=>{const g=all.filter(x=>x.ci===m.ci),i=g.indexOf(m);return[1,2,3].map(k=>g[(i+k)%g.length]).map(x=>`<button class="chip" data-code="${x.code}">${x.code} ${esc(x.name)}</button>`).join("")};
 function count(el,n){let t0;const f=t=>{t0??=t;const k=Math.min((t-t0)/1100,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
 const open=new Set([0]);
 document.title=COMPANY.replace(/\b(\w)(\w*)/g,(_,a,b)=>a+b.toLowerCase())+" | Android Registry";
@@ -344,9 +379,9 @@ const plate=(ci,code)=>`<div class="hexw"><div class="hexp">${sprite(ci,code)}</
 function feature(){const m=all[Math.random()*all.length|0];
   $("#featured").innerHTML=`${plate(m.ci,m.code)}<span class="code">${m.code}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div><button class="btn" data-code="${m.code}">Spec sheet</button> <button class="btn" data-shuffle>Shuffle</button></div>`}
 feature();
-function sheet(code){const m=all.find(x=>x.code===code);
-  dlg.firstChild.innerHTML=`${plate(m.ci,m.code)}<span class="code">${m.code}</span><h2>${esc(m.name)}</h2><span class="badge ${m.s}">${m.s}</span><p>${esc(m.desc)}</p><dl><dt>Designation</dt><dd>${m.code}</dd><dt>Division</dt><dd>${esc(m.cat)}</dd><dt>Status</dt><dd>${m.s}</dd></dl><p style="margin:18px 0 0"><button class="btn" onclick="dlg.close()">Close</button></p>`;
-  dlg.showModal()}
+function sheet(code){const m=all.find(x=>x.code===code),sp=specs(m);
+  dlg.firstChild.innerHTML=`${plate(m.ci,m.code)}<span class="code">${m.code}</span><h2>${esc(m.name)}</h2><span class="badge ${m.s}">${m.s}</span><p>${esc(m.desc)}</p><dl><dt>Designation</dt><dd>${m.code}</dd><dt>Division</dt><dd>${esc(m.cat)}</dd><dt>Status</dt><dd>${m.s}</dd><dt>Role</dt><dd>${esc(sp.tag)}</dd><dt>Height</dt><dd>${sp.h}</dd><dt>C.Y.N. output</dt><dd>${sp.kw}</dd><dt>C.Y.N. nodes</dt><dd>${sp.nodes}</dd><dt>Introduced</dt><dd>${sp.yr}</dd></dl><div class="sim"><span>Similar units</span>${sim(m)}</div><p style="margin:18px 0 0"><button class="btn" onclick="dlg.close()">Close</button></p>`;
+  dlg.scrollTop=0;dlg.open||dlg.showModal()}
 function render(){
   const term=q.value.trim().toLowerCase(),f=st.value,searching=term||f;let shown=0;
   dir.innerHTML=DIRECTORY.map(([c],ci)=>{
@@ -358,6 +393,8 @@ function render(){
   document.querySelectorAll("#stat a").forEach(a=>a.classList.toggle("on",a.dataset.s===st.value));
 }
 document.addEventListener("click",e=>{
+  if(e.target.closest("button,.nav a"))blip(380+Math.random()*260|0);
+  if(e.target.closest("#rnd"))return sheet(all[Math.random()*all.length|0].code);
   const r=e.target.closest("[data-code]");if(r)return sheet(r.dataset.code);
   if(e.target.closest("[data-shuffle]"))return feature();
   const d=e.target.closest("[data-d]");
@@ -371,6 +408,12 @@ document.addEventListener("click",e=>{
 });
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 q.oninput=st.onchange=render;render();
+
+// optional click blips, off by default
+let sndOn=false,ac;try{sndOn=localStorage.getItem("snd")==="1"}catch{}
+const sb=$("#snd"),sl=()=>sb.textContent="Sound: "+(sndOn?"on":"off");sl();
+function blip(f){if(!sndOn)return;ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.04,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.09);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.1)}
+sb.onclick=()=>{sndOn=!sndOn;try{localStorage.setItem("snd",sndOn?"1":"0")}catch{}sl();blip(700)};
 
 // 3D: card tilt + page parallax
 let mx=0,my=0;
