@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONRITH Android Model Directory</title>
+<meta name="description" content="Registry of android models from the ONRITH roleplay world.">
+<style>
+:root{--bg:#0a0a0b;--panel:#111113;--line:#26262a;--text:#d8d8dc;--dim:#8a8a93;--accent:#9fb4c7;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--text);font:15px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:64px 20px 96px}
+h1{font-size:13px;letter-spacing:.32em;font-weight:600;margin:0 0 6px;color:var(--accent)}
+.sub{color:var(--dim);margin:0 0 36px;font-size:14px}
+.lore{border-left:1px solid var(--line);padding:2px 0 2px 16px;margin:0 0 36px;color:var(--dim);font-size:14px}
+.lore b{color:var(--text);font-weight:500}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select,button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:9px 12px;outline:0;transition:border-color .25s var(--ease)}
+input{flex:1;min-width:200px}
+input:focus,select:focus,button:focus-visible{border-color:var(--accent)}
+.cat{border:1px solid var(--line);margin-bottom:-1px;background:var(--panel)}
+.cat>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;transition:background .25s var(--ease)}
+.cat>button:hover{background:#16161a}
+.cat>button:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+.num{color:var(--dim);font-variant-numeric:tabular-nums;width:24px}
+.name{flex:1;letter-spacing:.04em}
+.count{color:var(--dim);font-size:13px}
+.chev{width:7px;height:7px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim);transform:rotate(-45deg);transition:transform .35s var(--ease)}
+.cat.open .chev{transform:rotate(45deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.cat.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.list{border-top:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:baseline;width:100%;padding:12px 18px;cursor:pointer;border-bottom:1px solid var(--line);opacity:0;transform:translateY(6px);transition:background .25s var(--ease)}
+.row:last-child{border-bottom:0}
+.row:hover{background:#16161a}
+.row:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+.cat.open .row{animation:in .45s var(--ease) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes in{to{opacity:1;transform:none}}
+.code{font:13px ui-monospace,Consolas,monospace;color:var(--accent);width:56px;flex:none}
+.rn{width:110px;flex:none}
+.rd{color:var(--dim);font-size:13px;flex:1;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:1px 8px;color:var(--dim);flex:none}
+.badge.prototype{color:#c9b27a;border-color:#4a4228}
+.badge.active{color:#7fb59a;border-color:#27403a}
+.empty{color:var(--dim);padding:40px 0;text-align:center}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:2px;padding:0;width:min(520px,calc(100% - 32px));opacity:0;transform:translateY(10px);transition:opacity .3s var(--ease),transform .3s var(--ease),overlay .3s allow-discrete,display .3s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(10px)}}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.sheet{padding:26px}
+.sheet h2{margin:6px 0 4px;font-size:22px;font-weight:600}
+.sheet p{color:var(--dim);margin:16px 0 22px}
+dl{display:grid;grid-template-columns:110px 1fr;margin:0;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+dt{color:var(--dim)}
+@media(max-width:560px){.rd{display:none}.rn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.row{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>MODEL DIRECTORY</h1>
+<p class="sub">Android models of the ONRITH world, <span id="total"></span> units across <span id="ncat"></span> divisions.</p>
+<div class="lore">Androids were first built after the <b>ARA Flare of 2018</b>, led by <b>Dr. Alistair Renn</b>. Each unit runs on <b>C.Y.N.</b> (Cybernetic Yield Nodes), which generate the power that drives its mechanical and electronic systems.</div>
+<div class="tools">
+<input id="q" type="search" placeholder="Search by name, code or role" aria-label="Search models">
+<select id="st" aria-label="Filter by status"><option value="">All statuses</option><option value="active">Active</option><option value="prototype">Prototype</option></select>
+</div>
+<div id="dir"></div>
+<p class="empty" id="none" hidden>No models match.</p>
+</main>
+<dialog id="dlg"><div class="sheet"></div></dialog>
+<script>
+// Edit here. Each model: [code, name, description, status]. Status: "active" or "prototype".
+const DIRECTORY=[
+["Civilian & Domestic",[
+["HW-42","Hestia","Keeps the home running smoothly, handles everyday repairs, and takes care of routine upkeep without getting in the way."],
+["MR-17","Morrow","Acts as an all-around personal helper who picks up errands, manages daily chores, and adapts to whatever the household needs."],
+["EL-83","Elowen","Looks after kids with patience, helps with homework and lessons, and keeps routines calm and engaging."],
+["LM-09","Luma","Easygoing company for quiet evenings or everyday conversation, reading the room naturally without feeling scripted."],
+["BL-64","Bellamy","Keeps calendars straight, organizes appointments, and handles life admin so nothing slips through the cracks."],
+["NM-28","Nomi","Offers steady, respectful day-to-day support for older folks, helping with mobility, reminders, and comfort at home."],
+["WR-51","Wren","Cooks practical meals, keeps the kitchen and living spaces tidy, and remembers how everyone likes things done."],
+["SL-76","Solace","A calm, attentive presence people lean on when things get heavy, offering grounded support without being overbearing."]]],
+["Industrial & Manufacturing",[
+["AT-19","Atlas","Built for heavy hauling and moving bulky loads across plant floors where raw strength matters most."],
+["RV-84","Rivet","Works steady along production lines, fastening, fitting, and keeping assembly pace consistent shift after shift."],
+["KS-33","Kestrel","Handles delicate mechanical tuning, small parts, and tight-tolerance work where steady hands count."],
+["BR-71","Bront","Tough site worker built for heavy construction, breaking down old structures, and clearing rough ground."],
+["CD-58","Cinder","Made to operate around furnaces, slag, and high heat where standard machines would warp or fail."],
+["TR-06","Tread","Moves pallets, sorts stock, and keeps busy warehouse aisles flowing without bottlenecks."],
+["MC-92","Mercer","Patches up roads, utility lines, and aging public works to keep local infrastructure standing."],
+["QR-45","Quarry","Works rock faces, mines, and extraction sites, hauling raw stone and ore out of tight spaces."]]],
+["Medical & Biological",[
+["AU-14","Aurelia","Assists doctors and clinics with routine exams, vitals, and everyday patient care."],
+["VS-67","Vesper","Steady surgical assistant that hands off tools, tracks fields, and stays composed through long procedures."],
+["SR-29","Serein","Watches over recovering patients, spots subtle changes early, and keeps recovery rooms calm."],
+["CL-88","Calyx","Supports lab and field biologists with sample prep, clean handling, and long observation runs."],
+["HL-03","Halcyon","Built for fast emergency response, stabilizing patients and moving quickly when every second counts."],
+["LT-52","Lattice","Works alongside therapists and patients on rehab routines and custom prosthetic adjustments."],
+["OR-79","Oriel","Measures, compounds, and checks medications carefully in pharmacies and medical labs."],
+["MN-36","Mender","Provides patient, long-term care for people with chronic conditions who need steady daily attention."]]],
+["Security & Defense",[
+["BS-21","Bastion","Guards facilities, checkpoints, and perimeters with a firm, observant presence."],
+["WD-63","Warden","Backs up local law enforcement during patrols, crowd control, and high-tension calls."],
+["AG-08","Aegis","Stays close as a protective escort, watching blind spots and shielding people in transit."],
+["RK-47","Rook","Moves quietly ahead to scout routes, check sightlines, and report back before others push in."],
+["CB-95","Cerberus","Built to hold containment zones and handle volatile situations where standard security isn't enough."],
+["VG-31","Vanguard","Supports military units in the field with heavy gear carry, cover, and disciplined movement."],
+["TL-74","Talon","Quick-response unit meant to close distance fast and intercept threats before they spread."],
+["SN-56","Sentinel","Watches camera feeds, sensors, and access points, flagging unusual activity before trouble starts."]]],
+["Scientific & Research",[
+["MM-12","Mnemos","Sorts through old records, archives, and history to piece together timelines and context."],
+["QT-81","Quanta","Cranks through heavy math, modeling, and calculations far faster than any desk team."],
+["IS-44","Isotope","Monitors radiation levels, tracks decay, and helps crews work safely around hot materials."],
+["AS-69","Aster","Tracks stars, sky data, and observatory readings through long nights of astronomical study."],
+["PX-27","Parallax","Surveys ecosystems, weather shifts, and terrain changes across field sites."],
+["HX-93","Helix","Assists geneticists with sequencing, sample tracking, and comparative biology work."],
+["CP-18","Cipher","Digests messy datasets, spots patterns, and works through encryption and signal puzzles."],
+["MD-60","Meridian","Charts terrain, maps routes, and keeps navigation data accurate across unfamiliar ground."]]],
+["Transportation & Logistics",[
+["WF-35","Wayfarer","Carries passengers smoothly and reliably along city routes and regional transit lines."],
+["HL-82","Hauler","Moves heavy freight and oversized cargo across highways and rough supply corridors."],
+["CR-11","Courier","Built for quick, direct deliveries when time-sensitive packages need to get through fast."],
+["PG-66","Pilgrim","Handles long-haul trips across long distances, pacing fuel, wear, and route checks along the way."],
+["SB-49","Switchback","Maintains rail lines, switches, and transit tracks so trains and cars stay on schedule."],
+["DK-77","Dockhand","Loads and unloads cargo at ports, yards, and depots without slowing down turnaround times."],
+["CM-23","Compass","Plans routes, reads conditions, and keeps crews oriented when maps or signals get tricky."],
+["FR-90","Ferry","Pilots boats and barges across rivers, harbors, and coastal waters in changing conditions."]]],
+["Agricultural & Environmental",[
+["VD-16","Verdant","Tends planted rows, helps with seeding and watering, and keeps crops growing steadily."],
+["TH-54","Thistle","Checks plants for blight, pests, and stress so fields stay healthy before problems spread."],
+["RN-87","Rainier","Manages irrigation, runoff, and water distribution so dry spells don't ruin a season."],
+["OC-32","Orchard","Gathers ripe produce, trims trees, and keeps harvest work moving cleanly."],
+["MS-68","Moss","Helps heal damaged land, replant native cover, and bring life back to worn-out spaces."],
+["DG-05","Dredge","Clears silt, banks, and waterways so channels stay open and soil stays workable."],
+["SM-73","Solum","Tests dirt quality, nutrient balance, and moisture to guide what can grow best where."],
+["CN-41","Canopy","Cares for woodlands and tree lines, thinning brush and managing forest health responsibly."]]],
+["Hospitality & Service",[
+["CH-24","Chime","Greets guests at the front desk, points people in the right direction, and sets a welcoming tone."],
+["PT-61","Porter","Helps travelers with bags, rooms, and everyday requests around hotels and lodges."],
+["ML-89","Marlow","Preps ingredients, runs kitchen stations, and keeps food service moving smoothly behind the scenes."],
+["FB-15","Fable","Brings character to stages, lounges, and gatherings through storytelling, music, or live performance."],
+["ST-48","Sterling","Helps shoppers find what they need, answers questions, and keeps retail floors running smoothly."],
+["PP-72","Poppy","Works dining rooms and cafes, taking care of tables with warmth and quick attention."],
+["JB-39","Jubilee","Coordinates schedules, setups, and flow for events, gatherings, and celebrations."],
+["MA-94","Maison","Keeps interiors, halls, and guest spaces clean, stocked, and well-tended."]]],
+["Exploration & Hazardous Operations",[
+["NM-13","Nomad","Ventures into remote, uncharted areas where supply lines are thin and terrain is unpredictable."],
+["ST-57","Strata","Explores caves, sinkholes, and underground passages, mapping tight spaces and rock stability."],
+["PL-85","Pelagic","Built for deep water and underwater work where pressure and dark currents test every seal."],
+["SB-30","Sable","Operates in chemical, smoky, or contaminated zones where breathing air isn't safe for people."],
+["DR-62","Drift","Handles blizzards, high winds, whiteouts, and harsh weather conditions without losing footing."],
+["BC-07","Beacon","Searches rough terrain for missing people and helps guide them back to safety."],
+["CA-78","Cairn","Moves through quake zones, ruins, and disaster sites to spot hazards and survivors."],
+["FP-43","Farpoint","Climbs and works on high ridges, peaks, and thin-air altitudes."]]],
+["Experimental & Prototype",[
+["AL-10","Alistair","An experimental mind built to adapt on the fly and learn from unexpected situations.","prototype"],
+["OP-53","Orpheus","Tests lifelike personality quirks, tone, and social behavior in complex interactions.","prototype"],
+["ED-86","Eidolon","Explores humanlike senses (touch, balance, and perception) to see how close synthetic feel can get.","prototype"],
+["PN-26","Palinode","Designed to catch its own mistakes, rethink bad assumptions, and self-correct over time.","prototype"],
+["LC-70","Lucent","An early testbed for independent learning without rigid scripts telling it every step.","prototype"],
+["MY-91","Mnemosyne","Focuses on long-term memory and how past experiences shape future choices.","prototype"],
+["PG-02","Paragon","A versatile prototype testing how far a single frame can stretch across different roles.","prototype"],
+["HC-65","Halcyon II","Combines medical care instincts with deeper cognitive adaptability in an ongoing test build.","prototype"]]]
+];
+const $=s=>document.querySelector(s),dir=$("#dir"),q=$("#q"),st=$("#st"),dlg=$("#dlg");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const all=DIRECTORY.flatMap(([c,m])=>m.map(([code,name,desc,s="active"])=>({cat:c,code,name,desc,s})));
+$("#total").textContent=all.length;$("#ncat").textContent=DIRECTORY.length;
+const open=new Set([0]);
+function render(){
+  const term=q.value.trim().toLowerCase(),f=st.value,searching=term||f;let shown=0;
+  dir.innerHTML=DIRECTORY.map(([c],ci)=>{
+    const ms=all.filter(m=>m.cat===c&&(!f||m.s===f)&&(!term||(m.name+m.code+m.desc).toLowerCase().includes(term)));
+    if(!ms.length)return"";shown+=ms.length;
+    const o=searching||open.has(ci);
+    return`<section class="cat${o?" open":""}" data-i="${ci}"><button aria-expanded="${o}"><span class="num">${String(ci+1).padStart(2,"0")}</span><span class="name">${esc(c)}</span><span class="count">${ms.length} model${ms.length>1?"s":""}</span><span class="chev"></span></button><div class="body"><div><div class="list">${ms.map((m,i)=>`<button class="row" style="--i:${i}" data-code="${m.code}"><span class="code">${m.code}</span><span class="rn">${esc(m.name)}</span><span class="rd">${esc(m.desc)}</span><span class="badge ${m.s}">${m.s}</span></button>`).join("")}</div></div></div></section>`}).join("");
+  $("#none").hidden=shown>0;
+}
+dir.onclick=e=>{
+  const r=e.target.closest(".row");
+  if(r){const m=all.find(x=>x.code===r.dataset.code);
+    dlg.firstChild.innerHTML=`<span class="code">${m.code}</span><h2>${esc(m.name)}</h2><span class="badge ${m.s}">${m.s}</span><p>${esc(m.desc)}</p><dl><dt>Designation</dt><dd>${m.code}</dd><dt>Division</dt><dd>${esc(m.cat)}</dd><dt>Status</dt><dd>${m.s}</dd></dl><p style="margin:20px 0 0"><button onclick="dlg.close()">Close</button></p>`;
+    return dlg.showModal()}
+  const h=e.target.closest(".cat>button");
+  if(h&&!(q.value||st.value)){const s=h.parentNode,i=+s.dataset.i;
+    s.classList.toggle("open");h.setAttribute("aria-expanded",open.has(i)?"false":"true");open.has(i)?open.delete(i):open.add(i)}
+};
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+q.oninput=st.onchange=render;render();
+</script>
+</body>
+</html>
