@@ -10,18 +10,8 @@
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;color:var(--text);font:15px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.layout{max-width:1320px;margin:0 auto;padding:64px 20px 96px;display:grid;grid-template-columns:190px minmax(0,860px) 190px;gap:28px;justify-content:center;position:relative}
+.layout{max-width:860px;margin:0 auto;padding:64px 20px 96px}
 main{min-width:0}
-aside{display:flex;flex-direction:column;gap:14px;align-self:start;position:sticky;top:24px}
-.ad{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);background:var(--panel);padding:14px;position:relative;overflow:hidden;transition:border-color .35s var(--ease),transform .35s var(--ease)}
-.ad:hover{border-color:var(--accent);transform:translateY(-3px)}
-.ad::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(159,180,199,.09) 50%,transparent 60%);transform:translateX(-100%);transition:transform .8s var(--ease)}
-.ad:hover::after{transform:translateX(100%)}
-.ad small{display:block;font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:10px}
-.ad b{display:block;font-weight:500;margin-bottom:4px}
-.ad span{color:var(--dim);font-size:13px;line-height:1.45;display:block}
-.ad .art{height:70px;margin-bottom:12px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,#141417 0 8px,#0f0f11 8px 16px);background-size:200% 200%;animation:slide 9s linear infinite}
-@keyframes slide{to{background-position:64px 0}}
 body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 35% at 30% 20%,rgba(159,180,199,.07),transparent 70%),radial-gradient(35% 30% at 75% 70%,rgba(120,140,170,.05),transparent 70%);animation:drift 22s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
 @keyframes drift{to{transform:translate(4%,3%) scale(1.08)}}
 .intro{opacity:0;animation:in .8s var(--ease) forwards;animation-delay:calc(var(--d)*110ms)}
@@ -49,7 +39,7 @@ dialog[open]{transform:none}
 .sheet .ico svg{width:24px;height:24px}
 dl>*{opacity:0;animation:in .5s var(--ease) forwards}
 dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){animation-delay:.22s}dl>:nth-child(n+5){animation-delay:.29s}
-@media(max-width:1180px){.layout{grid-template-columns:minmax(0,860px)}aside{position:static;flex-direction:row;flex-wrap:wrap;order:2}.ad{flex:1 1 180px}}
+
 h1{font-size:13px;letter-spacing:.32em;font-weight:600;margin:0 0 6px;color:var(--accent)}
 .sub{color:var(--dim);margin:0 0 36px;font-size:14px}
 .lore{border-left:1px solid var(--line);padding:2px 0 2px 16px;margin:0 0 36px;color:var(--dim);font-size:14px}
@@ -100,7 +90,6 @@ dt{color:var(--dim)}
 </head>
 <body>
 <div class="layout">
-<aside id="adL" class="intro" style="--d:4"></aside>
 <main>
 <h1 class="intro" style="--d:0">MODEL DIRECTORY</h1>
 <p class="sub intro" style="--d:1">Android models of the ONRITH world, <b id="total">0</b> units across <b id="ncat">0</b> divisions.</p>
@@ -112,7 +101,6 @@ dt{color:var(--dim)}
 <div id="dir" class="boot"></div>
 <p class="empty" id="none" hidden>No models match.</p>
 </main>
-<aside id="adR" class="intro" style="--d:5"></aside>
 </div>
 <dialog id="dlg"><div class="sheet"></div></dialog>
 <script>
@@ -209,8 +197,6 @@ const DIRECTORY=[
 ["PG-02","Paragon","A versatile prototype testing how far a single frame can stretch across different roles.","prototype"],
 ["HC-65","Halcyon II","Combines medical care instincts with deeper cognitive adaptability in an ongoing test build.","prototype"]]]
 ];
-// Edit ads here. Left column and right column. Swap href/text for real sponsors.
-const ADS={L:[["Your ad here","Reach the ONRITH community.","#"],["Join the Discord","Roleplay with androids and humans.","#"]],R:[["Sponsor a division","Put your brand on a model line.","#"],["Advertise","Small, clean, on-theme placements.","#"]]};
 // One line-art symbol per division, same order as DIRECTORY.
 const ICONS=[
 '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
@@ -228,8 +214,6 @@ const ico=i=>`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IC
 const $=s=>document.querySelector(s),dir=$("#dir"),q=$("#q"),st=$("#st"),dlg=$("#dlg");
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const all=DIRECTORY.flatMap(([c,m])=>m.map(([code,name,desc,s="active"])=>({cat:c,code,name,desc,s})));
-const adHtml=a=>a.map(([t,d,h])=>`<a class="ad" href="${h}" target="_blank" rel="noopener sponsored"><small>AD</small><div class="art"></div><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
-$("#adL").innerHTML=adHtml(ADS.L);$("#adR").innerHTML=adHtml(ADS.R);
 function count(el,n){let t0;const f=t=>{t0??=t;const k=Math.min((t-t0)/1100,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
 count($("#total"),all.length);count($("#ncat"),DIRECTORY.length);
 setTimeout(()=>dir.classList.remove("boot"),1600);
