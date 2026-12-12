@@ -73,11 +73,16 @@ text-shadow:1px 1px 0 #cdbb92,2px 2px 0 #a88f6c,3px 3px 0 #8a6d48,4px 4px 0 #6a5
 .btn{font:inherit;color:var(--link);background:linear-gradient(#f9f3e3,var(--cream));border:2px solid var(--dark);padding:5px 14px;cursor:pointer;box-shadow:0 3px 0 var(--dark);transition:transform .15s,box-shadow .15s,background .25s}
 .btn:hover{background:#fffaf0;transform:translateY(-2px);box-shadow:0 5px 0 var(--dark)}
 .btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--dark)}
-.lore{list-style:none;margin:0;padding:0}
-.lore li{display:flex;gap:16px;padding:6px 0;border-bottom:1px dotted rgba(231,220,195,.25);opacity:0}
-.ready .lore li{animation:rise .6s var(--ease) both;animation-delay:calc(.5s + var(--i)*90ms)}
-.lore li:last-child{border:0}
-.lore .y{color:#b8cfe6;flex:none;width:92px}
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gt{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;border:2px solid rgba(231,220,195,.3);background:rgba(0,0,0,.18);color:var(--cream);box-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;transition:transform .3s var(--ease),border-color .3s,background .3s,box-shadow .3s}
+.ready .gt{animation:rise .6s var(--ease) both;animation-delay:calc(.45s + var(--i)*70ms)}
+.gt:hover{transform:translateY(-3px) rotateX(4deg);border-color:#b8cfe6;background:rgba(0,0,0,.3);box-shadow:0 6px 0 rgba(0,0,0,.4)}
+.gt:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.gt:focus-visible{outline:2px solid #b8cfe6}
+.gt .ico{color:#b8cfe6}
+.gt b{display:block;color:var(--cream2)}
+.gt span.d{display:block;font-size:12px;color:#c9b78f;line-height:1.35}
+.gt em{font-style:normal;color:#b8cfe6;font-size:12px;display:block;margin-top:2px}
 /* directory */
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 input,select{font:inherit;color:var(--ink);background:var(--cream2);border:2px solid var(--dark);padding:7px 10px;outline:0;box-shadow:inset 0 3px 0 rgba(59,42,30,.12)}
@@ -145,7 +150,7 @@ dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){anim
 .gate button:active{transform:translateY(4px);box-shadow:none}
 #intro.out .gate{opacity:0}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.rd{display:none}.rn{flex:1}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.row,.lore li,dt,dd{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.row,dt,dd{opacity:1;transform:none}}
 </style>
 </head>
 <body class="locked">
@@ -160,7 +165,7 @@ dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){anim
 <h3 class="ban" data-t="NAVIGATION"></h3>
 <div class="nav">
 <a href="#featured"><span class="ico" data-p="star"></span>Featured unit</a>
-<a href="#lore"><span class="ico" data-p="book"></span>Lore log</a>
+<a href="#glance"><span class="ico" data-p="grid"></span>Overview</a>
 <a href="#directory"><span class="ico" data-p="list"></span>Directory</a>
 </div>
 <h3 class="ban" data-t="DIVISIONS"></h3>
@@ -183,17 +188,9 @@ dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){anim
 </div>
 <div class="paper lift tilt feat" id="featured"></div>
 </div>
-<section class="dark lift" id="lore" style="margin-bottom:18px">
-<h2 class="t">Lore Log...</h2>
-<ul class="lore">
-<li style="--i:0"><span class="y">[2018]</span><span>The ARA Flare. Dr. Alistair Renn (formerly Miss Alice Renn, the same person) leads the push into artificial intelligence and robotics.</span></li>
-<li style="--i:1"><span class="y">[2019]</span><span>First small "AI" agents appear to help with research and industry.</span></li>
-<li style="--i:2"><span class="y">[2020]</span><span>Androids become lifelike, hold real conversations, and handle new situations better.</span></li>
-<li style="--i:3"><span class="y">[C.Y.N.]</span><span>Cybernetic Yield Nodes power every android, generating electricity for both mechanical and electronic systems.</span></li>
-<li style="--i:4"><span class="y">[Early 20s]</span><span>Manufacture leaves the specialist labs. Homes and businesses invest heavily and whole new job sectors appear.</span></li>
-<li style="--i:5"><span class="y">[2023]</span><span>Androids are commonplace in public services, transport, schools, healthcare and homes.</span></li>
-<li style="--i:6"><span class="y">[Now]</span><span>Who controls androids, who owns them, and how far they may decide for themselves.</span></li>
-</ul>
+<section class="dark lift" id="glance" style="margin-bottom:18px">
+<h2 class="t">Divisions at a Glance</h2>
+<div class="glance" id="gl"></div>
 </section>
 <section class="paper lift" id="directory">
 <h2 class="t">Model Directory</h2>
@@ -317,7 +314,7 @@ const PIX=[
 ["....##....","...####...","..######..","..######..","..######..",".########.",".########.","##########","....##....",".........."],
 ["..######..",".#..##..#.","#...##...#","#..####..#","#..####..#","#...##...#","#...##...#",".#..##..#.","..######..",".........."],
 ["...####...","....##....","....##....","...####...","..######..",".########.","##########","##########","##########",".########."]];
-const EXTRA={star:["....##....","....##....","...####...","##########",".########.","..######..","..######..",".###..###.",".##....##.","#........#"],book:["..........",".########.","##.#####.#","##.#####.#","##.#####.#","##.#####.#","##.#####.#","##.#####.#",".########.",".........."],list:["..........","##.#######","..........","##.#######","..........","##.#######","..........","##.#######","..........",".........."],ring:["..######..",".#......#.","#........#","#........#","#........#","#........#","#........#","#........#",".#......#.","..######.."],check:["..........","........##",".......##.","......##..","##...##...",".##.##....","..###.....","...#......","..........",".........."]};
+const EXTRA={star:["....##....","....##....","...####...","##########",".########.","..######..","..######..",".###..###.",".##....##.","#........#"],grid:["..........",".###..###.",".###..###.",".###..###.","..........",".###..###.",".###..###.",".###..###.","..........",".........."],book:["..........",".########.","##.#####.#","##.#####.#","##.#####.#","##.#####.#","##.#####.#","##.#####.#",".########.",".........."],list:["..........","##.#######","..........","##.#######","..........","##.#######","..........","##.#######","..........",".........."],ring:["..######..",".#......#.","#........#","#........#","#........#","#........#","#........#","#........#",".#......#.","..######.."],check:["..........","........##",".......##.","......##..","##...##...",".##.##....","..###.....","...#......","..........",".........."]};
 const pixSvg=r=>{let d="";r.forEach((s,y)=>[...s].forEach((c,x)=>{if(c==="#")d+=`M${x} ${y}h1v1h-1z`}));return`<svg viewBox="0 0 ${r[0].length} ${r.length}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`};
 const ico=i=>`<span class="ico">${pixSvg(PIX[i])}</span>`;
 document.querySelectorAll("[data-p]").forEach(e=>e.innerHTML=pixSvg(EXTRA[e.dataset.p]||PIX[9]));
@@ -339,6 +336,8 @@ document.querySelectorAll("[data-co]").forEach(e=>e.textContent=COMPANY);
 ["tag0","tag1","tag2"].forEach(i=>$("#"+i).textContent=TAGLINE);
 document.querySelectorAll("[data-t]").forEach(e=>{const t=e.dataset.t||COMPANY,i=e.id==="title";e.innerHTML=[...t].map(c=>c===" "?" ":i?`<i>${c}</i>`:`<span>${c}</span>`).join("")});
 $("#divs").innerHTML=DIRECTORY.map(([c],i)=>`<a href="#directory" data-d="${i}">${ico(i)}${esc(c.split(" & ")[0])}</a>`).join("");
+const BLURB=["Homes, families, and everyday life.","Factories, building sites, and heavy work.","Clinics, labs, and long-term patient care.","Guarding, patrol, and rapid response.","Archives, data, and field research.","Freight, passengers, and the routes between.","Farms, water, and healing the land.","Hotels, kitchens, stages, and events.","Caves, deep water, disaster zones, and peaks.","Test builds pushing what an android can be."];
+$("#gl").innerHTML=DIRECTORY.map(([c,m],i)=>`<button class="gt" style="--i:${i}" data-d="${i}">${ico(i)}<span><b>${esc(c)}</b><span class="d">${BLURB[i]||""}</span><em>${m.length} models</em></span></button>`).join("");
 const fmt=()=>$("#date").textContent="Today's date is: "+new Date().toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
 fmt();setInterval(fmt,30000);
 const plate=(ci,code)=>`<div class="hexw"><div class="hexp">${sprite(ci,code)}</div></div>`;
