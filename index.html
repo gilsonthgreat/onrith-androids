@@ -10,7 +10,46 @@
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;color:var(--text);font:15px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto;padding:64px 20px 96px}
+.layout{max-width:1320px;margin:0 auto;padding:64px 20px 96px;display:grid;grid-template-columns:190px minmax(0,860px) 190px;gap:28px;justify-content:center;position:relative}
+main{min-width:0}
+aside{display:flex;flex-direction:column;gap:14px;align-self:start;position:sticky;top:24px}
+.ad{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);background:var(--panel);padding:14px;position:relative;overflow:hidden;transition:border-color .35s var(--ease),transform .35s var(--ease)}
+.ad:hover{border-color:var(--accent);transform:translateY(-3px)}
+.ad::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(159,180,199,.09) 50%,transparent 60%);transform:translateX(-100%);transition:transform .8s var(--ease)}
+.ad:hover::after{transform:translateX(100%)}
+.ad small{display:block;font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:10px}
+.ad b{display:block;font-weight:500;margin-bottom:4px}
+.ad span{color:var(--dim);font-size:13px;line-height:1.45;display:block}
+.ad .art{height:70px;margin-bottom:12px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,#141417 0 8px,#0f0f11 8px 16px);background-size:200% 200%;animation:slide 9s linear infinite}
+@keyframes slide{to{background-position:64px 0}}
+body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 35% at 30% 20%,rgba(159,180,199,.07),transparent 70%),radial-gradient(35% 30% at 75% 70%,rgba(120,140,170,.05),transparent 70%);animation:drift 22s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.08)}}
+.intro{opacity:0;animation:in .8s var(--ease) forwards;animation-delay:calc(var(--d)*110ms)}
+.boot .cat{opacity:0;animation:in .65s var(--ease) forwards;animation-delay:calc(450ms + var(--c)*60ms)}
+.ico{width:32px;height:32px;flex:none;border:1px solid var(--line);display:grid;place-items:center;color:var(--dim);transition:color .3s var(--ease),border-color .3s var(--ease),transform .5s var(--ease)}
+.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.cat>button:hover .ico{color:var(--accent);border-color:var(--accent);transform:rotate(-8deg) scale(1.08)}
+.cat.open .ico{color:var(--accent);border-color:#3a4652}
+.cat{position:relative}
+.cat::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
+.cat.open::before{transform:scaleY(1)}
+.row:hover{box-shadow:inset 2px 0 var(--accent)}
+.rn,.code{transition:transform .3s var(--ease),color .3s var(--ease)}
+.row:hover .rn{transform:translateX(4px)}
+.row:hover .code{color:#fff}
+.badge.prototype::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#c9b27a;margin-right:6px;vertical-align:1px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+dialog::backdrop{opacity:0;transition:opacity .35s var(--ease)}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+dialog{transform:translateY(14px) scale(.97)}
+dialog[open]{transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(14px) scale(.97)}}
+.sheet .ico{width:44px;height:44px;margin-bottom:14px;color:var(--accent)}
+.sheet .ico svg{width:24px;height:24px}
+dl>*{opacity:0;animation:in .5s var(--ease) forwards}
+dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){animation-delay:.22s}dl>:nth-child(n+5){animation-delay:.29s}
+@media(max-width:1180px){.layout{grid-template-columns:minmax(0,860px)}aside{position:static;flex-direction:row;flex-wrap:wrap;order:2}.ad{flex:1 1 180px}}
 h1{font-size:13px;letter-spacing:.32em;font-weight:600;margin:0 0 6px;color:var(--accent)}
 .sub{color:var(--dim);margin:0 0 36px;font-size:14px}
 .lore{border-left:1px solid var(--line);padding:2px 0 2px 16px;margin:0 0 36px;color:var(--dim);font-size:14px}
@@ -56,21 +95,25 @@ dl{display:grid;grid-template-columns:110px 1fr;margin:0;border-top:1px solid va
 dt,dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 dt{color:var(--dim)}
 @media(max-width:560px){.rd{display:none}.rn{flex:1}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.row{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}.intro,.boot .cat,dl>*{opacity:1}*{animation-duration:.01ms!important;transition-duration:.01ms!important}.row{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="layout">
+<aside id="adL" class="intro" style="--d:4"></aside>
 <main>
-<h1>MODEL DIRECTORY</h1>
-<p class="sub">Android models of the ONRITH world, <span id="total"></span> units across <span id="ncat"></span> divisions.</p>
-<div class="lore">Androids were first built after the <b>ARA Flare of 2018</b>, led by <b>Dr. Alistair Renn</b>. Each unit runs on <b>C.Y.N.</b> (Cybernetic Yield Nodes), which generate the power that drives its mechanical and electronic systems.</div>
-<div class="tools">
+<h1 class="intro" style="--d:0">MODEL DIRECTORY</h1>
+<p class="sub intro" style="--d:1">Android models of the ONRITH world, <b id="total">0</b> units across <b id="ncat">0</b> divisions.</p>
+<div class="lore intro" style="--d:2">Androids were first built after the <b>ARA Flare of 2018</b>, led by <b>Dr. Alistair Renn</b>. Each unit runs on <b>C.Y.N.</b> (Cybernetic Yield Nodes), which generate the power that drives its mechanical and electronic systems.</div>
+<div class="tools intro" style="--d:3">
 <input id="q" type="search" placeholder="Search by name, code or role" aria-label="Search models">
 <select id="st" aria-label="Filter by status"><option value="">All statuses</option><option value="active">Active</option><option value="prototype">Prototype</option></select>
 </div>
-<div id="dir"></div>
+<div id="dir" class="boot"></div>
 <p class="empty" id="none" hidden>No models match.</p>
 </main>
+<aside id="adR" class="intro" style="--d:5"></aside>
+</div>
 <dialog id="dlg"><div class="sheet"></div></dialog>
 <script>
 // Edit here. Each model: [code, name, description, status]. Status: "active" or "prototype".
@@ -166,10 +209,30 @@ const DIRECTORY=[
 ["PG-02","Paragon","A versatile prototype testing how far a single frame can stretch across different roles.","prototype"],
 ["HC-65","Halcyon II","Combines medical care instincts with deeper cognitive adaptability in an ongoing test build.","prototype"]]]
 ];
+// Edit ads here. Left column and right column. Swap href/text for real sponsors.
+const ADS={L:[["Your ad here","Reach the ONRITH community.","#"],["Join the Discord","Roleplay with androids and humans.","#"]],R:[["Sponsor a division","Put your brand on a model line.","#"],["Advertise","Small, clean, on-theme placements.","#"]]};
+// One line-art symbol per division, same order as DIRECTORY.
+const ICONS=[
+'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+'<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>',
+'<path d="M3 12h15"/><path d="M13 6l6 6-6 6"/><path d="M3 6v12"/>',
+'<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19c3-5 6-8 10-10"/>',
+'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/>',
+'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+'<path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 001.3 2h12.4a1.5 1.5 0 001.3-2L14 9V3"/><path d="M7.5 15h9"/>'
+];
+const ico=i=>`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i]}</svg></span>`;
 const $=s=>document.querySelector(s),dir=$("#dir"),q=$("#q"),st=$("#st"),dlg=$("#dlg");
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const all=DIRECTORY.flatMap(([c,m])=>m.map(([code,name,desc,s="active"])=>({cat:c,code,name,desc,s})));
-$("#total").textContent=all.length;$("#ncat").textContent=DIRECTORY.length;
+const adHtml=a=>a.map(([t,d,h])=>`<a class="ad" href="${h}" target="_blank" rel="noopener sponsored"><small>AD</small><div class="art"></div><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
+$("#adL").innerHTML=adHtml(ADS.L);$("#adR").innerHTML=adHtml(ADS.R);
+function count(el,n){let t0;const f=t=>{t0??=t;const k=Math.min((t-t0)/1100,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+count($("#total"),all.length);count($("#ncat"),DIRECTORY.length);
+setTimeout(()=>dir.classList.remove("boot"),1600);
 const open=new Set([0]);
 function render(){
   const term=q.value.trim().toLowerCase(),f=st.value,searching=term||f;let shown=0;
@@ -177,13 +240,13 @@ function render(){
     const ms=all.filter(m=>m.cat===c&&(!f||m.s===f)&&(!term||(m.name+m.code+m.desc).toLowerCase().includes(term)));
     if(!ms.length)return"";shown+=ms.length;
     const o=searching||open.has(ci);
-    return`<section class="cat${o?" open":""}" data-i="${ci}"><button aria-expanded="${o}"><span class="num">${String(ci+1).padStart(2,"0")}</span><span class="name">${esc(c)}</span><span class="count">${ms.length} model${ms.length>1?"s":""}</span><span class="chev"></span></button><div class="body"><div><div class="list">${ms.map((m,i)=>`<button class="row" style="--i:${i}" data-code="${m.code}"><span class="code">${m.code}</span><span class="rn">${esc(m.name)}</span><span class="rd">${esc(m.desc)}</span><span class="badge ${m.s}">${m.s}</span></button>`).join("")}</div></div></div></section>`}).join("");
+    return`<section class="cat${o?" open":""}" data-i="${ci}" style="--c:${ci}"><button aria-expanded="${o}">${ico(ci)}<span class="num">${String(ci+1).padStart(2,"0")}</span><span class="name">${esc(c)}</span><span class="count">${ms.length} model${ms.length>1?"s":""}</span><span class="chev"></span></button><div class="body"><div><div class="list">${ms.map((m,i)=>`<button class="row" style="--i:${i}" data-code="${m.code}"><span class="code">${m.code}</span><span class="rn">${esc(m.name)}</span><span class="rd">${esc(m.desc)}</span><span class="badge ${m.s}">${m.s}</span></button>`).join("")}</div></div></div></section>`}).join("");
   $("#none").hidden=shown>0;
 }
 dir.onclick=e=>{
   const r=e.target.closest(".row");
   if(r){const m=all.find(x=>x.code===r.dataset.code);
-    dlg.firstChild.innerHTML=`<span class="code">${m.code}</span><h2>${esc(m.name)}</h2><span class="badge ${m.s}">${m.s}</span><p>${esc(m.desc)}</p><dl><dt>Designation</dt><dd>${m.code}</dd><dt>Division</dt><dd>${esc(m.cat)}</dd><dt>Status</dt><dd>${m.s}</dd></dl><p style="margin:20px 0 0"><button onclick="dlg.close()">Close</button></p>`;
+    dlg.firstChild.innerHTML=`${ico(DIRECTORY.findIndex(d=>d[0]===m.cat))}<span class="code">${m.code}</span><h2>${esc(m.name)}</h2><span class="badge ${m.s}">${m.s}</span><p>${esc(m.desc)}</p><dl><dt>Designation</dt><dd>${m.code}</dd><dt>Division</dt><dd>${esc(m.cat)}</dd><dt>Status</dt><dd>${m.s}</dd></dl><p style="margin:20px 0 0"><button onclick="dlg.close()">Close</button></p>`;
     return dlg.showModal()}
   const h=e.target.closest(".cat>button");
   if(h&&!(q.value||st.value)){const s=h.parentNode,i=+s.dataset.i;
